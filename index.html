@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>📚 BookNest — Your Digital Book World</title>
+
+  <style>
+    /* ====== GLOBAL STYLE ====== */
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      background-color: #f9f9fb;
+      color: #333;
+      scroll-behavior: smooth;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ====== HEADER ====== */
+    header {
+      background: linear-gradient(135deg, #6d28d9, #4f46e5, #6366f1);
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      animation: fadeIn 1.2s ease-in;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    /* ====== NAVIGATION BAR ====== */
+    nav {
+      background: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 16px;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav a {
+      color: #4f46e5;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background: #ede9fe;
+    }
+
+    /* ====== HERO SECTION ====== */
+    .hero {
+      background: linear-gradient(180deg, #ede9fe, #f9f9fb);
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2.5rem;
+      color: #4f46e5;
+      margin-bottom: 10px;
+      animation: slideDown 1s ease-out;
+    }
+
+    .hero p {
+      color: #555;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      margin-top: 20px;
+    }
+
+    .search-box input {
+      width: 60%;
+      padding: 12px;
+      border: 2px solid #4f46e5;
+      border-radius: 30px;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      width: 70%;
+      background: #f5f3ff;
+    }
+
+    /* ====== GRID SECTIONS ====== */
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-top: 60px;
+      color: #4f46e5;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+    }
+
+    .card h3 {
+      color: #4f46e5;
+    }
+
+    .card p {
+      color: #555;
+    }
+
+    /* ====== GENRE SECTION ====== */
+    .genre-card {
+      text-align: center;
+      background: #f5f3ff;
+      padding: 30px;
+      border-radius: 12px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .genre-card:hover {
+      background: #4f46e5;
+      color: white;
+    }
+
+    /* ====== TESTIMONIALS ====== */
+    .testimonials {
+      background: #ede9fe;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .testimonial {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+
+    /* ====== NEWSLETTER ====== */
+    .newsletter {
+      background: linear-gradient(135deg, #4f46e5, #6d28d9);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .newsletter input {
+      padding: 12px;
+      width: 60%;
+      border-radius: 30px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    .newsletter button {
+      padding: 12px 20px;
+      background: white;
+      color: #4f46e5;
+      border: none;
+      border-radius: 30px;
+      margin-left: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background: #ede9fe;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #4f46e5;
+      color: white;
+      text-align: center;
+      padding: 24px;
+    }
+
+    footer p {
+      margin: 8px 0;
+    }
+
+    .socials {
+      margin-top: 10px;
+    }
+
+    .socials a {
+      margin: 0 10px;
+      color: white;
+      font-size: 1.4rem;
+    }
+
+    /* ====== ANIMATIONS ====== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>📚 BookNest</h1>
+    <p>Discover, Read, and Grow — Your Online Book Paradise</p>
+  </header>
+
+  <nav>
+    <a href="#popular">Popular</a>
+    <a href="#genres">Genres</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="hero">
+    <h2>Welcome to BookNest</h2>
+    <p>Explore our curated collection of books for every reader — from techies to storytellers.</p>
+    <div class="search-box">
+      <input type="text" placeholder="🔍 Search for your favorite book..." />
+    </div>
+  </section>
+
+  <!-- Popular Books -->
+  <h2 class="section-title" id="popular">🔥 Popular Books</h2>
+  <section class="grid">
+    <div class="card"><h3>The Pragmatic Programmer</h3><p>Tips for mastering software craftsmanship.</p></div>
+    <div class="card"><h3>Clean Code</h3><p>How to write elegant, readable, maintainable code.</p></div>
+    <div class="card"><h3>Atomic Habits</h3><p>Transform your habits, one step at a time.</p></div>
+    <div class="card"><h3>Deep Work</h3><p>Focus without distraction to produce high-quality work.</p></div>
+  </section>
+
+  <!-- Genres -->
+  <h2 class="section-title" id="genres">📖 Explore by Genre</h2>
+  <section class="grid">
+    <div class="genre-card">Technology</div>
+    <div class="genre-card">Self Help</div>
+    <div class="genre-card">Fiction</div>
+    <div class="genre-card">Business</div>
+    <div class="genre-card">Science</div>
+    <div class="genre-card">Biography</div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="reviews" class="testimonials">
+    <h2 class="section-title">💬 What Readers Say</h2>
+    <div class="testimonial">
+      <p>“BookNest helped me discover amazing books I never knew existed. Love the clean design and simple navigation!”</p>
+      <strong>- Ananya Rao</strong>
+    </div>
+    <div class="testimonial">
+      <p>“A beautiful site with great book suggestions. Perfect for tech enthusiasts and readers alike!”</p>
+      <strong>- Rahul Verma</strong>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <h2>📩 Join Our Newsletter</h2>
+    <p>Get book recommendations, updates, and exclusive content every week!</p>
+    <div>
+      <input type="email" placeholder="Enter your email..." />
+      <button>Subscribe</button>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <h2 class="section-title" id="contact">📬 Contact Us</h2>
+  <section class="grid">
+    <div class="card">
+      <h3>Reach Out</h3>
+      <p>Email: <strong>hello@booknest.example</strong></p>
+      <p>Follow us on social media for updates!</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 BookNest — Built with ❤️ for Book Lovers</p>
+    <div class="socials">
+      <a href="#">📘</a>
+      <a href="#">🐦</a>
+      <a href="#">📸</a>
+    </div>
+  </footer>
+</body>
+</html>   im having code but tell me each step pls like  where i should  paste this code how to do that like how after going to vs code tell me how to do file and where to paste 
